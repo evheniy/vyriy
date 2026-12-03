@@ -1,6 +1,6 @@
 {
   "name": "@vyriy/dist",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "description": "Vyriy distribution build CLI.",
   "homepage": "https://vyriy.dev/docs/dist/",
   "type": "module",

@@ -90,7 +90,9 @@ const markdownComponents = {
     a: (props) => {
         const anchorProps = { ...props };
         delete anchorProps.node;
-        const externalLinkProps = isExternalMarkdownHref(anchorProps.href) ? { rel: 'noreferrer', target: '_blank' } : {};
+        const externalLinkProps = isExternalMarkdownHref(anchorProps.href)
+            ? { rel: 'nofollow noopener noreferrer', target: '_blank' }
+            : {};
         return (_jsx("a", { ...anchorProps, ...externalLinkProps, children: anchorProps.children }));
     },
     img: (props) => {

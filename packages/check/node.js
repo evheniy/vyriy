@@ -1,7 +1,7 @@
 import packageJson from './package.json' with { type: 'json' };
 export const node = () => {
     const majorVersion = Number.parseInt(process.versions.node.split('.')[0]);
-    const minimumMajorVersion = Number.parseInt(packageJson.engines.node.match(/(\d+)/)?.[0]);
+    const minimumMajorVersion = Number.parseInt(/(\d+)/.exec(packageJson.engines.node)?.[0]);
     if (majorVersion && majorVersion >= minimumMajorVersion) {
         return {
             ok: true,

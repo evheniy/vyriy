@@ -1,11 +1,11 @@
 {
   "name": "@vyriy/prettier-config",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "description": "Shared Prettier config for Vyriy projects",
   "homepage": "https://vyriy.dev/docs/prettier/",
   "type": "module",
   "dependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-multiline-arrays": "^4.1.11"
   },
   "agents": "./AGENTS.md",

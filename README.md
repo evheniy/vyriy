@@ -225,3 +225,16 @@ I can help teams with:
 If your team is working with similar problems, I can help review, simplify, or improve the system.
 
 [Work with me](https://vyriy.dev/consulting/)
+
+## Local SonarQube checks
+
+```sh
+yarn sonar
+yarn check
+```
+
+`yarn sonar` runs the project tests, submits the current checkout to the existing SonarQube project, and waits for its Quality Gate. A failed test, analysis, or gate returns a nonzero exit code. `check` runs `sonar:coverage` immediately after `test`, so it reuses the fresh `coverage/lcov.info` without executing tests twice. Existing hooks that run `check` also enforce this gate.
+
+Use Node.js 24+ and SonarScanner CLI on `PATH`, or set `SONAR_SCANNER_BIN` to the scanner executable. The local installation uses the same pinned CLI version as the shared CI image. Set `SONAR_HOST_URL` and an analysis-only `SONAR_TOKEN`; local runs can also read `~/.config/sonarqube/env` (permissions `600`). Explicit environment values take precedence. CI uses its existing variables and does not read the local credentials file. Keep tokens outside the repository. `yarn sonar --help` describes the options.
+
+The tracked `.bin/sonar.ts` runs through `tsx` and uses Node.js built-ins; it has no dependency on a sibling checkout. Scanner caches live in `~/.cache/sonarqube` unless `SONAR_USER_HOME` is set; analysis scratch files are removed after success or failure. `sonar-project.properties` is shared by local analysis and the existing CI job.

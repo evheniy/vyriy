@@ -37,6 +37,12 @@ site. Generated content HTML pages also include a
 artifact. The generated home page includes lightweight discovery `<link>` tags
 for `/llms.txt`, `/docs/`, and `/sitemap.xml`.
 
+External HTTP(S) Markdown links open in a new tab with
+`rel="nofollow noopener noreferrer"`. The GitHub navigation link uses the same
+attributes. Relative links and links to `vyriy.dev` or `vyriy.local` remain
+internal. This policy applies when README content is rendered to HTML; source
+Markdown keeps its portable link syntax.
+
 ## Exports
 
 - `buildStaticSite` builds the static home page, documentation page, consulting

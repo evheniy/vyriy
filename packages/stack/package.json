@@ -1,6 +1,6 @@
 {
   "name": "@vyriy/stack",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "description": "AWS CDK stack helpers for Vyriy infrastructure",
   "homepage": "https://vyriy.dev/docs/stack/",
   "type": "module",
