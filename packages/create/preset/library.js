@@ -18,12 +18,12 @@ This repository is a Yarn workspace with shared package tooling, Storybook docum
 
 ## Packages
 
-### \`@library/components\`
+### \`@${options.name}/components\`
 
 React components exported from \`packages/components\`.
 
 \`\`\`tsx
-import { Button } from '@library/components';
+import { Button } from '@${options.name}/components';
 \`\`\`
 
 The package currently includes:
@@ -59,6 +59,8 @@ yarn lint
 yarn build
 yarn test
 \`\`\`
+
+The distribution build preserves component SCSS files beside the compiled JavaScript. Consumers need Sass support in their bundler.
 
 ## Documentation
 
@@ -190,7 +192,7 @@ cdk.context.json
             'lint:prettier': 'prettier . --check',
             'lint:eslint': 'eslint .',
             'lint:stylelint': 'stylelint "**/*.{css,scss}"',
-            'build:dist': 'rimraf dist && tsc -p tsconfig.build.json && vd',
+            'build:dist': 'rimraf dist && tsc -p tsconfig.build.json && node .bin/copy-styles.ts && vd',
             'build:storybook': 'cross-env STORYBOOK_DISABLE_TELEMETRY=1 storybook build --quiet --disable-telemetry',
             'test:jest': 'jest',
             postinstall: 'husky',
@@ -220,6 +222,17 @@ cdk.context.json
             '@vyriy/dist': `^${packageJson.version}`,
         },
     }, null, 2) + '\n',
+    '.bin/copy-styles.ts': `import { copyFileSync, globSync, mkdirSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
+
+// Preserve stylesheet paths referenced by the compiled components.
+for (const source of globSync('packages/**/*.scss')) {
+  const target = resolve('dist', relative('packages', source));
+
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(source, target);
+}
+`,
     'tsconfig.build.json': JSON.stringify({
         extends: './tsconfig.json',
         include: [
@@ -385,8 +398,8 @@ export type * from './types.js';
 ## Import
 
 \`\`\`tsx
-import { Button } from '@library/components';
-import type { ButtonProps } from '@library/components';
+import { Button } from '@${options.name}/components';
+import type { ButtonProps } from '@${options.name}/components';
 \`\`\`
 
 ## Usage
@@ -471,8 +484,8 @@ Reusable React components for library applications.
 ## Exports
 
 \`\`\`tsx
-import { Button } from '@library/components';
-import type { ButtonProps } from '@library/components';
+import { Button } from '@${options.name}/components';
+import type { ButtonProps } from '@${options.name}/components';
 \`\`\`
 
 ## Components
@@ -482,7 +495,7 @@ import type { ButtonProps } from '@library/components';
 \`Button\` renders an SSR-friendly HTML \`button\` with library styles and two visual variants.
 
 \`\`\`tsx
-import { Button } from '@library/components';
+import { Button } from '@${options.name}/components';
 
 export const SaveAction = () => <Button onClick={() => undefined}>Save</Button>;
 \`\`\`

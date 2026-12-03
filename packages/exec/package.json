@@ -1,11 +1,11 @@
 {
   "name": "@vyriy/exec",
-  "version": "0.9.18",
+  "version": "0.9.19",
   "description": "Command execution utility for Vyriy projects",
   "homepage": "https://vyriy.dev/docs/exec/",
   "type": "module",
   "dependencies": {
-    "@vyriy/logger": "0.9.18"
+    "@vyriy/logger": "0.9.19"
   },
   "agents": "./AGENTS.md",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "vyriy",
-  "version": "0.9.18",
+  "version": "0.9.19",
   "description": "Interactive project master for calm cloud-ready applications.",
   "homepage": "https://vyriy.dev/docs/vyriy/",
   "type": "module",
@@ -10,11 +10,11 @@
   },
   "packageManager": "yarn@4.19.0",
   "dependencies": {
-    "@vyriy/check": "0.9.18",
-    "@vyriy/create": "0.9.18",
-    "@vyriy/dist": "0.9.18",
-    "@vyriy/static": "0.9.18",
-    "@vyriy/tooling": "0.9.18"
+    "@vyriy/check": "0.9.19",
+    "@vyriy/create": "0.9.19",
+    "@vyriy/dist": "0.9.19",
+    "@vyriy/static": "0.9.19",
+    "@vyriy/tooling": "0.9.19"
   },
   "peerDependencies": {
     "@testing-library/dom": "^10.4.2",

@@ -1,11 +1,11 @@
 {
   "name": "@vyriy/timeout",
-  "version": "0.9.18",
+  "version": "0.9.19",
   "description": "Timeout utility for Vyriy projects",
   "homepage": "https://vyriy.dev/docs/timeout/",
   "type": "module",
   "dependencies": {
-    "@vyriy/pause": "0.9.18"
+    "@vyriy/pause": "0.9.19"
   },
   "agents": "./AGENTS.md",
   "license": "MIT",

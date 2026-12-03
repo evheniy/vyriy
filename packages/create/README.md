@@ -28,6 +28,8 @@ vyriy-create --version
 
 Available presets include `base`, `library`, `api`, `mcp`, `ssr`, `ssg`, `spa`, `rest`, `gql`, `mfe`, and `fullstack`.
 
+The `library` preset copies component SCSS into `dist` alongside compiled JavaScript. Consumers need Sass support in their bundler.
+
 ## API
 
 Install as a project dependency:
