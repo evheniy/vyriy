@@ -1,12 +1,12 @@
 {
   "name": "create-vyriy",
-  "version": "0.9.19",
+  "version": "0.10.0",
   "description": "Create Vyriy projects from reusable starter contracts.",
   "homepage": "https://vyriy.dev/docs/create-vyriy/",
   "type": "module",
   "bin": "./bin/index.js",
   "dependencies": {
-    "@vyriy/create": "0.9.19"
+    "@vyriy/create": "0.10.0"
   },
   "agents": "./AGENTS.md",
   "license": "MIT",

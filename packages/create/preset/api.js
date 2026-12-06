@@ -76,7 +76,7 @@ The repository currently contains one runtime workspace:
 
 ## Requirements
 
-- Node.js \`>=24.0.0\`
+- Node.js \`>=26.0.0\`
 - Yarn \`4.16.0\`
 
 ## Usage
@@ -207,7 +207,7 @@ cdk.context.json
 !/**/.gitkeep
 `,
     '.npmrc': 'engine-strict=true\n',
-    '.nvmrc': 'lts/krypton\n',
+    '.nvmrc': 'lts/lithium\n',
     '.yarnrc.yml': 'nodeLinker: node-modules\nnpmMinimalAgeGate: 5\n',
     '.husky/commit-msg': '#!/bin/sh\n',
     '.husky/post-checkout': '#!/bin/sh\n\nyarn\n',
@@ -249,12 +249,19 @@ import ReadMe from './README.md?raw';
 HTTP API workspace for the application.
 
 The current handler starts a \`@vyriy/server\` instance with an \`@vyriy/handler\`
-API adapter. For every request it returns a JSON response with the requested
-path:
+API adapter. \`GET /healthcheck\` returns HTTP 200 with this JSON body:
 
 \`\`\`json
 {
-  "path": "/healthcheck"
+  "message": "OK"
+}
+\`\`\`
+
+For a regular request such as \`GET /example\`, the handler returns the requested path:
+
+\`\`\`json
+{
+  "path": "/example"
 }
 \`\`\`
 
@@ -325,36 +332,34 @@ server(
 `,
     'workspaces/api/index.test.ts': `import { describe, expect, it, jest } from '@jest/globals';
 
-const apiMock = jest.fn((handler) => ({
-  handler,
-}));
-const serverMock = jest.fn();
+import type { Context, LambdaEvent, LambdaHandler } from '@vyriy/server';
 
-jest.mock('@vyriy/handler', () => ({
-  api: apiMock,
-}));
+const serverMock = jest.fn<(handler: LambdaHandler) => void>();
 
 jest.mock('@vyriy/server', () => ({
   server: serverMock,
 }));
 
 describe('workspaces/api/index.ts', () => {
-  it('starts the server with a handler that returns the request path', async () => {
+  it('starts the server with the healthcheck and request path responses', async () => {
     await import('./index.js');
 
-    expect(apiMock).toHaveBeenCalledTimes(1);
     expect(serverMock).toHaveBeenCalledTimes(1);
-    expect(serverMock).toHaveBeenCalledWith(apiMock.mock.results[0]?.value);
+    const [handler] = serverMock.mock.calls[0];
+    const context = { getRemainingTimeInMillis: () => 1100 } as Context;
+    const getEvent = (path: string) =>
+      ({
+        path,
+        httpMethod: 'GET',
+      }) as LambdaEvent;
 
-    const handler = apiMock.mock.calls[0]?.[0] as (event: {
-      path: string;
-    }) => Promise<{ statusCode: number; body: string }>;
-
-    await expect(handler({ path: '/healthcheck' })).resolves.toEqual({
+    await expect(handler(getEvent('/healthcheck'), context)).resolves.toMatchObject({
       statusCode: 200,
-      body: JSON.stringify({
-        path: '/healthcheck',
-      }),
+      body: JSON.stringify({ message: 'OK' }),
+    });
+    await expect(handler(getEvent('/example'), context)).resolves.toMatchObject({
+      statusCode: 200,
+      body: JSON.stringify({ path: '/example' }),
     });
   });
 });

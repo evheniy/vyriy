@@ -9,7 +9,7 @@ export const corepack = async () => {
     catch {
         return {
             ok: false,
-            message: `Corepack was not found.\n\nVyriy uses Corepack to install Yarn stable.\n\nInstall a Node.js distribution that includes Corepack and run the command again.`,
+            message: `Corepack was not found.\n\nVyriy uses Corepack to install Yarn stable.\n\nRun npm install --global corepack and try again.`,
         };
     }
     return {

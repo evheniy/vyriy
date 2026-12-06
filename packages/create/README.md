@@ -28,6 +28,9 @@ vyriy-create --version
 
 Available presets include `base`, `library`, `api`, `mcp`, `ssr`, `ssg`, `spa`, `rest`, `gql`, `mfe`, and `fullstack`.
 
+Generated projects require Node.js 26 or later and set `lts/lithium` in `.nvmrc`.
+The MFE API Dockerfile uses `node:26-trixie-slim` and installs `wget` for its HTTP healthcheck.
+
 The `library` preset copies component SCSS into `dist` alongside compiled JavaScript. Consumers need Sass support in their bundler.
 
 ## API

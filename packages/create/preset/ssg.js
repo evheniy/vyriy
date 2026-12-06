@@ -238,7 +238,7 @@ cdk.context.json
 !/**/.gitkeep
 `,
     '.npmrc': 'engine-strict=true\n',
-    '.nvmrc': 'lts/krypton\n',
+    '.nvmrc': 'lts/lithium\n',
     '.yarnrc.yml': 'nodeLinker: node-modules\nnpmMinimalAgeGate: 5\n',
     '.husky/commit-msg': '#!/bin/sh\n',
     '.husky/post-checkout': '#!/bin/sh\n\nyarn\n',

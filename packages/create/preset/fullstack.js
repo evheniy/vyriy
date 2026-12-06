@@ -347,7 +347,7 @@ cdk.context.json
 !/**/.gitkeep
 `,
     '.npmrc': 'engine-strict=true\n',
-    '.nvmrc': 'lts/krypton\n',
+    '.nvmrc': 'lts/lithium\n',
     '.yarnrc.yml': 'nodeLinker: node-modules\nnpmMinimalAgeGate: 5\n',
     '.husky/commit-msg': '#!/bin/sh\n',
     '.husky/post-checkout': '#!/bin/sh\n\nyarn\n',
@@ -622,7 +622,7 @@ and a client-rendered UI bundle.
 yarn install
 \`\`\`
 
-The project uses Yarn workspaces and Node \`>=24.0.0\`.
+The project uses Yarn workspaces and Node \`>=26.0.0\`.
 
 ## Start
 

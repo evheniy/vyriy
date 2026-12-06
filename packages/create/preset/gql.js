@@ -18,7 +18,7 @@ This repository is a Yarn workspace monorepo with a reusable GraphQL API package
 
 ## Requirements
 
-- Node.js \`>=24.0.0\`
+- Node.js \`>=26.0.0\`
 - Yarn \`4.16.0\`
 
 ## Workspaces
@@ -167,7 +167,7 @@ cdk.context.json
 !/**/.gitkeep
 `,
     '.npmrc': 'engine-strict=true\n',
-    '.nvmrc': 'lts/krypton\n',
+    '.nvmrc': 'lts/lithium\n',
     '.yarnrc.yml': 'nodeLinker: node-modules\nnpmMinimalAgeGate: 5\n',
     '.husky/commit-msg': '#!/bin/sh\n',
     '.husky/post-checkout': '#!/bin/sh\n\nyarn\n',

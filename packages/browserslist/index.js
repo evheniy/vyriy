@@ -3,7 +3,7 @@ const config = {
         'last 1 chrome version',
     ],
     ssr: [
-        'node 24',
+        'node 26',
     ],
     production: [
         '> 1%',

@@ -149,7 +149,7 @@ cdk.context.json
 !/**/.gitkeep
 `,
     '.npmrc': 'engine-strict=true\n',
-    '.nvmrc': 'lts/krypton\n',
+    '.nvmrc': 'lts/lithium\n',
     '.yarnrc.yml': 'nodeLinker: node-modules\nnpmMinimalAgeGate: 5\n',
     '.husky/commit-msg': '#!/bin/sh\n',
     '.husky/post-checkout': '#!/bin/sh\n\nyarn\n',
@@ -432,11 +432,11 @@ Custom classes are composed with the component classes.
 
 \`ButtonProps\` extends \`ComponentProps<'button'>\`.
 
-| Prop        | Type        | Default      | Description                                        |
-| ----------- | ----------- | ------------ | -------------------------------------------------- | -------------------------- |
-| \`variant\`   | \`'primary'  | 'secondary'\` | \`'primary'\`                                        | Controls the visual style. |
-| \`className\` | \`string\`    | -            | Adds custom classes alongside the library classes. |
-| \`children\`  | \`ReactNode\` | -            | Button content.                                    |
+| Prop        | Type                       | Default     | Description                                        |
+| ----------- | -------------------------- | ----------- | -------------------------------------------------- |
+| \`variant\`   | \`'primary' \\| 'secondary'\` | \`'primary'\` | Controls the visual style.                         |
+| \`className\` | \`string\`                   | -           | Adds custom classes alongside the library classes. |
+| \`children\`  | \`ReactNode\`                | -           | Button content.                                    |
 `,
     'packages/components/button/types.ts': `import type { ComponentProps, FC } from 'react';
 

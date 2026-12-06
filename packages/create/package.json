@@ -1,11 +1,11 @@
 {
   "name": "@vyriy/create",
-  "version": "0.9.19",
+  "version": "0.10.0",
   "description": "Vyriy project creation CLI.",
   "homepage": "https://vyriy.dev/docs/create/",
   "type": "module",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=26.0.0"
   },
   "packageManager": "yarn@4.19.0",
   "bin": {
@@ -13,8 +13,8 @@
     "vyriy-create": "./bin/index.js"
   },
   "dependencies": {
-    "@vyriy/check": "0.9.19",
-    "@vyriy/tooling": "0.9.19"
+    "@vyriy/check": "0.10.0",
+    "@vyriy/tooling": "0.10.0"
   },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

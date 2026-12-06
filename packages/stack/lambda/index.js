@@ -4,7 +4,7 @@ import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 export { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 export { Code, Runtime, LayerVersion } from 'aws-cdk-lib/aws-lambda';
 export const createLambda = (scope, id, props) => {
-    const { functionName, code, handler, runtime = Runtime.NODEJS_24_X, timeout = Duration.seconds(29), memorySize = 128, environment = {}, ...rest } = props;
+    const { functionName, code, handler, runtime = Runtime.NODEJS_26_X, timeout = Duration.seconds(29), memorySize = 128, environment = {}, ...rest } = props;
     const lambdaFunction = new LambdaFunction(scope, id, {
         functionName,
         code,

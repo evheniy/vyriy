@@ -100,7 +100,7 @@ npx browserslist --config .browserslistrc --env modern
 ## API
 
 - `development` targets the latest Chrome for fast local iteration.
-- `ssr` targets Node.js 24 for server-side rendering.
+- `ssr` targets Node.js 26 for server-side rendering.
 - `production` targets a broad, safe browser baseline for public builds.
 - `modern` targets the latest Chrome, Safari, and Firefox versions.
 

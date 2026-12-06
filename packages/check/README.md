@@ -41,3 +41,4 @@ await runCheckCli(['--help']);
 ```
 
 `checkEnv()` checks the local Node.js, Corepack, and Yarn environment and returns a process-style exit code.
+Install Corepack on Node.js 26 with `npm install --global corepack`.
