@@ -489,9 +489,10 @@ yarn jest packages/graphql --runInBand --coverage=false
 \`\`\`
 `,
     'packages/graphql/router.test.ts': `import { describe, expect, it } from '@jest/globals';
-import type { APIGatewayProxyEvent, APIGatewayProxyResult } from '@vyriy/router';
 
 import { router } from './router.js';
+
+import type { APIGatewayProxyEvent, APIGatewayProxyResult } from '@vyriy/router';
 
 type GraphQLBody = {
   data?: Record<string, unknown> | null;
@@ -626,9 +627,9 @@ describe('packages/graphql/router.ts', () => {
   });
 });
 `,
-    'packages/graphql/router.ts': `import { createRouter } from '@vyriy/router';
+    'packages/graphql/router.ts': `import { graphql } from 'graphql';
 
-import { graphql } from 'graphql';
+import { createRouter } from '@vyriy/router';
 
 import { graphiql } from './graphiql.js';
 import { schema } from './schema.js';
@@ -817,6 +818,7 @@ import ReadMe from './README.md?raw';
 <Markdown>{ReadMe}</Markdown>
 `,
     'workspaces/graphql/index.test.ts': `import { describe, expect, it, jest } from '@jest/globals';
+
 import type { APIGatewayProxyEvent } from '@vyriy/router';
 
 const apiMock = jest.fn((handler) => ({
@@ -908,7 +910,6 @@ describe('workspaces/graphql/index.ts', () => {
 `,
     'workspaces/graphql/index.ts': `import { server } from '@vyriy/server';
 import { api } from '@vyriy/handler';
-
 import { router } from '@p/graphql';
 
 server(api(router.handle()));

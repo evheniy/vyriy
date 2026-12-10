@@ -507,7 +507,6 @@ export default csr(
         private: true,
     }, null, 2) + '\n',
     'workspaces/spa/index.tsx': `import { element } from '@vyriy/render/element';
-
 import { Page } from '@p/components';
 
 import '@p/components/page/styles.scss';
@@ -517,8 +516,9 @@ element({
   component: <Page content="Test content" />,
 });
 `,
-    'workspaces/spa/index.test.tsx': `import type { ReactElement, ReactNode } from 'react';
-import { describe, expect, it, jest } from '@jest/globals';
+    'workspaces/spa/index.test.tsx': `import { describe, expect, it, jest } from '@jest/globals';
+
+import type { ReactElement, ReactNode } from 'react';
 
 const renderMock = jest.fn<(children: ReactNode) => void>();
 const createRootMock = jest.fn<(container: Element | DocumentFragment) => { render: typeof renderMock }>(() => ({

@@ -1,6 +1,6 @@
 {
   "name": "@vyriy/typescript-config",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Shared TypeScript configs for Vyriy projects",
   "homepage": "https://vyriy.dev/docs/typescript/",
   "type": "module",

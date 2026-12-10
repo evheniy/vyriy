@@ -301,13 +301,14 @@ const Layout = (props) => {
     const { children, footerText, name } = props;
     return (_jsxs("div", { className: "vyriy-layout", children: [_jsx(Header, { name: name }), _jsx("main", { className: "vyriy-layout__main", children: children }), _jsx(Footer, { text: footerText })] }));
 };
+const emptyList = [];
 export const Card = (props) => {
-    const { className, date, description, href, tags = [], title, ...rest } = props;
+    const { className, date, description, href, tags = emptyList, title, ...rest } = props;
     const hasMetadata = Boolean(date) || tags.length > 0;
     return (_jsx("article", { ...rest, className: cn('vyriy-card', className), children: _jsxs("a", { "aria-label": title, className: "vyriy-card__link", href: href, children: [_jsx("h2", { className: "vyriy-card__title", children: title }), _jsx("p", { className: "vyriy-card__description", children: description }), hasMetadata ? (_jsxs("div", { className: "vyriy-card__meta", children: [date ? (_jsx("time", { className: "vyriy-card__date", dateTime: date, children: date })) : null, tags.length > 0 ? (_jsx("ul", { className: "vyriy-card__tags", "aria-label": "Tags", children: tags.map((tag) => (_jsx("li", { className: "vyriy-card__tag", children: tag }, tag))) })) : null] })) : null] }) }));
 };
 export const Page = (props) => {
-    const { content, featured = [], related = [], tags = [] } = props;
+    const { content, featured = emptyList, related = emptyList, tags = emptyList } = props;
     return (_jsx(Layout, { footerText: "Copyright \u00A9 2026 Vyriy", name: "Vyriy", children: _jsxs("section", { className: "vyriy-page", children: [_jsx("div", { className: "vyriy-page__content", children: content }), featured.length > 0 ? (_jsx("section", { "aria-label": "Featured posts", className: "vyriy-page__featured", children: _jsx("div", { className: "vyriy-page__featured-list", children: featured.map((item) => (_jsx(Card, { className: "vyriy-page__featured-card", description: item.description, href: item.href, title: item.title }, item.href))) }) })) : null, tags.length > 0 ? (_jsx("nav", { "aria-label": "Post tags", className: "vyriy-page__tags", children: tags.map((tag) => (_jsx("a", { className: "vyriy-page__tag", href: getTagHref(tag), children: tag }, tag))) })) : null, related.length > 0 ? (_jsxs("aside", { "aria-labelledby": "related-posts-title", className: "vyriy-page__related", children: [_jsx("h2", { className: "vyriy-page__section-title", id: "related-posts-title", children: "Related posts" }), _jsx("div", { className: "vyriy-page__related-list", children: related.map((item) => (_jsx(Card, { className: "vyriy-page__related-card", description: item.description, href: item.href, title: item.title }, item.href))) })] })) : null] }) }));
 };
 const Pagination = (props) => {

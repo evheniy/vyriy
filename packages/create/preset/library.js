@@ -273,9 +273,9 @@ for (const source of globSync('packages/**/*.scss')) {
   color: #24292f;
 }
 `,
-    'packages/components/button/button.stories.tsx': `import type { Meta, StoryObj } from '@storybook/react-webpack5';
+    'packages/components/button/button.stories.tsx': `import { Button } from './button.js';
 
-import { Button } from './button.js';
+import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 const meta = {
   title: 'Components/Button',
@@ -322,10 +322,11 @@ export const Secondary: Story = {
   },
 };
 `,
-    'packages/components/button/button.test.tsx': `import type { ReactElement } from 'react';
-import { describe, expect, it } from '@jest/globals';
+    'packages/components/button/button.test.tsx': `import { describe, expect, it } from '@jest/globals';
 
 import { Button } from './button.js';
+
+import type { ReactElement } from 'react';
 
 type ButtonElement = ReactElement<{
   readonly className: string;

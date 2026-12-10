@@ -1,12 +1,12 @@
 {
   "name": "@vyriy/commit",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Shared commit package for Vyriy projects",
   "homepage": "https://vyriy.dev/docs/commit/",
   "type": "module",
   "dependencies": {
-    "@vyriy/logger": "0.10.0",
-    "@vyriy/path": "0.10.0"
+    "@vyriy/logger": "0.11.0",
+    "@vyriy/path": "0.11.0"
   },
   "agents": "./AGENTS.md",
   "license": "MIT",

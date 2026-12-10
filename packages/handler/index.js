@@ -15,7 +15,7 @@ export { createSes, ses } from './ses/index.js';
 export { createSns, sns } from './sns/index.js';
 export { createSqs, sqs } from './sqs/index.js';
 export { api as streamApi, createApi as createStreamApi } from './api/stream/index.js';
-export * from './api/wrappers/index.js';
+export { withApiError, withCors, withHeaders, withHealthcheck } from './api/wrappers/index.js';
 export { withCors as httpWithCors, withError as httpWithError, withHeaders as httpWithHeaders, withHealthcheck as httpWithHealthcheck, withLogger as httpWithLogger, } from './api/http/wrappers/index.js';
 export { withApiError as streamWithApiError, withChaos as streamWithChaos, withContext as streamWithContext, withCors as streamWithCors, withHeaders as streamWithHeaders, withHealthcheck as streamWithHealthcheck, withLogger as streamWithLogger, withSmoke as streamWithSmoke, withTimeout as streamWithTimeout, responseStream, } from './api/stream/wrappers/index.js';
 export * from './wrappers/index.js';

@@ -318,11 +318,11 @@ export type ToolDefinition<Input extends z.ZodRawShape> = {
   handler: (input: z.infer<z.ZodObject<Input>>) => ToolResult | Promise<ToolResult>;
 };
 `,
-    'workspaces/mcp/mcp.ts': `import type { z } from 'zod';
-import type { ToolCallback } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+    'workspaces/mcp/mcp.ts': `import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z as schema } from 'zod';
 
+import type { z } from 'zod';
+import type { ToolCallback } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { ToolDefinition } from './types.js';
 
 const helloWorldTool = {
@@ -367,16 +367,17 @@ export const createMcpServer = () => {
   return server;
 };
 `,
-    'workspaces/mcp/server.ts': `import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { AddressInfo } from 'node:net';
+    'workspaces/mcp/server.ts': `import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 
-import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { create } from '@vyriy/handler';
 import { createHttpRouter } from '@vyriy/router';
 import { httpServer } from '@vyriy/server';
 import { getBody } from '@vyriy/server/body';
 
 import { createMcpServer } from './mcp.js';
+
+import type { AddressInfo } from 'node:net';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const HTTP_HEADERS = {
   'access-control-allow-headers': 'content-type, mcp-protocol-version',

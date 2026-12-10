@@ -1,15 +1,15 @@
 {
   "name": "@vyriy/server",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Small HTTP server adapter for Lambda-style Vyriy handlers",
   "homepage": "https://vyriy.dev/docs/server/",
   "type": "module",
   "dependencies": {
     "@types/aws-lambda": "^8.10.164",
-    "@vyriy/env": "0.10.0",
-    "@vyriy/error": "0.10.0",
-    "@vyriy/handler": "0.10.0",
-    "@vyriy/logger": "0.10.0"
+    "@vyriy/env": "0.11.0",
+    "@vyriy/error": "0.11.0",
+    "@vyriy/handler": "0.11.0",
+    "@vyriy/logger": "0.11.0"
   },
   "agents": "./AGENTS.md",
   "license": "MIT",

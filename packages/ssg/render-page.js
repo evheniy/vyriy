@@ -1,9 +1,9 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { html as renderDocumentHtml } from '@vyriy/html';
-import { html as renderReactHtml } from '@vyriy/render/html';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
+import { html as renderReactHtml } from '@vyriy/render/html';
+import { html as renderDocumentHtml } from '@vyriy/html';
 import { Card, Catalog, NotFoundPage, Page, SearchPage } from './components.js';
 import { getWebPageJsonLd, renderJsonLdScript } from './json-ld.js';
 import { minifyHtml } from './minify-html.js';

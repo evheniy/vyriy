@@ -471,6 +471,7 @@ router.get('/', async () => {
 server(api(router.handle()));
 `,
     'workspaces/api/index.test.ts': `import { describe, expect, it, jest } from '@jest/globals';
+
 import type { APIGatewayProxyEvent } from '@vyriy/router';
 
 const apiMock = jest.fn((handler) => ({

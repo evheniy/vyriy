@@ -89,7 +89,7 @@ export const cli = async (args = []) => {
             await runToolingCli(command.args, 'vyriy tooling', false);
             break;
         }
-        default:
+        case 'unknown':
             console.error(`Unknown command: ${command.command}\n`);
             console.log(text);
             process.exitCode = 1;

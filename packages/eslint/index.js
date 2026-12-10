@@ -29,11 +29,17 @@ for (const { rules } of ymlRecommended) {
 }
 const yamlEslintParser = yamlParser;
 const storybookFlatRecommended = storybookConfigs['flat/recommended'];
-const eslintReactRecommendedTypescript = eslintReact.configs['recommended-typescript'];
+const eslintReactStrictTypescript = eslintReact.configs['strict-typescript'];
 const reactHooksRecommended = reactHooks.configs.flat.recommended;
 const importXPlugin = importX;
 const importXRecommended = importX.flatConfigs.recommended;
 const importXTypescript = importX.flatConfigs.typescript;
+const typeScriptExtensions = [
+    '.ts',
+    '.tsx',
+    '.mts',
+    '.cts',
+];
 const extensionlessRelativeSpecifierPattern = String.raw `^\.{1,2}\/(?!.*\.(?:js|mjs|cjs|json|css|less|scss|sass|svg|md|mdx)$)`;
 const extensionlessRelativeSpecifierMessage = 'Relative module specifiers must include a runtime file extension, usually .js.';
 const multilineElementThreshold = 4;
@@ -61,6 +67,9 @@ const config = [
             'import-x': importXPlugin,
         },
         settings: {
+            'import-x/extensions': importXTypescript.settings?.['import-x/extensions'],
+            'import-x/ignore': [String.raw `[/\\]node_modules[/\\]`],
+            'import-x/parsers-next': [{ parser: tsParser, extensions: typeScriptExtensions }],
             'import-x/resolver-next': [
                 createTypeScriptImportResolver({
                     project: './tsconfig.json',
@@ -116,6 +125,28 @@ const config = [
         rules: {
             ...importXRecommended.rules,
             ...importXTypescript.rules,
+            eqeqeq: 'error',
+            'no-var': 'error',
+            'prefer-const': 'error',
+            'no-param-reassign': 'error',
+            'no-nested-ternary': 'error',
+            'no-unneeded-ternary': 'error',
+            'import-x/no-cycle': 'error',
+            'import-x/order': [
+                'error',
+                {
+                    groups: [
+                        'builtin',
+                        'external',
+                        'internal',
+                        ['parent', 'sibling', 'index'],
+                        'type',
+                    ],
+                    pathGroups: [{ pattern: '@{vyriy,p,w}/**', group: 'internal' }],
+                    pathGroupsExcludedImportTypes: ['builtin', 'type'],
+                    'newlines-between': 'always',
+                },
+            ],
             'no-restricted-syntax': [
                 'error',
                 {
@@ -172,6 +203,7 @@ const config = [
         plugins: { '@typescript-eslint': tsEslintPlugin },
         rules: {
             ...tsPlugin.configs['recommended-type-checked'].rules,
+            '@typescript-eslint/switch-exhaustiveness-check': 'error',
         },
     },
     {
@@ -181,7 +213,7 @@ const config = [
             '.storybook/*.{ts,tsx}',
             '**/*.stories.{ts,tsx}',
         ],
-        ...eslintReactRecommendedTypescript,
+        ...eslintReactStrictTypescript,
     },
     {
         files: [

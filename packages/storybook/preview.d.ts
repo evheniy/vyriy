@@ -1,7 +1,7 @@
-import type { Preview as ReactWebpackPreview } from '@storybook/react-webpack5';
 import { type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import { type PropsWithChildren } from 'react';
 import { type ThemeVars } from 'storybook/theming';
+import type { Preview as ReactWebpackPreview } from '@storybook/react-webpack5';
 export type { Preview } from '@storybook/react-webpack5';
 export type DocsThemes = {
     readonly dark: ThemeVars;

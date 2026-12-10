@@ -1,6 +1,6 @@
 {
   "name": "vyriy-monorepo",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Calm cloud-oriented React architecture and toolkit",
   "private": true,
   "type": "module",
