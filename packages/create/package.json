@@ -1,6 +1,6 @@
 {
   "name": "@vyriy/create",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Vyriy project creation CLI.",
   "homepage": "https://vyriy.dev/docs/create/",
   "type": "module",
@@ -13,8 +13,8 @@
     "vyriy-create": "./bin/index.js"
   },
   "dependencies": {
-    "@vyriy/check": "0.11.0",
-    "@vyriy/tooling": "0.11.0"
+    "@vyriy/check": "0.11.1",
+    "@vyriy/tooling": "0.11.1"
   },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -26,7 +26,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "cross-env": "^10.1.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "graphql": "^17.1.0",
     "html-entities": "^2.6.0",
     "husky": "^9.1.7",
